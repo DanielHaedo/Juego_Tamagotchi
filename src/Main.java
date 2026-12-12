@@ -1,8 +1,10 @@
 import java.util.Scanner;
+import java.util.Random;
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        Random rand = new Random();
 
         String nombre = "";
         String aspecto = "🛶";
@@ -14,7 +16,7 @@ public class Main {
 
         boolean continuar = false;
         while (!continuar) {
-            System.out.print("\n¿Qué nombre quiere ponerle a tu mascota?");
+            System.out.println("\n¿Qué nombre quiere ponerle a tu mascota?");
             nombre = sc.nextLine();
 
             System.out.println("\nElige el aspecto");
@@ -77,6 +79,98 @@ public class Main {
                     }
                     break;
 
+                case 2:
+                    System.out.println("\n¿A qué quieres jugar?");
+                    System.out.println("1. Dados 🎲");
+                    System.out.println("2. Piedra, papel o tijera ✂️");
+                    System.out.println("3. Adivina el número 🔢");
+
+                    int juego = Integer.parseInt(sc.nextLine());
+                    int resultado = 0;
+                    boolean jugado = true;
+
+                    switch (juego) {
+                        case 1:
+                            int dadoJugador = rand.nextInt(6) + 1;
+                            int dadoMascota = rand.nextInt(6) + 1;
+                            System.out.println("Tú sacaste: " + dadoJugador + " | " + nombre + "sacó: " + dadoMascota);
+
+                            if (dadoJugador > dadoMascota) {
+                                resultado = 1;
+                            } else if (dadoJugador < dadoMascota) {
+                                resultado = -1;
+                            } else {
+                                resultado = 0;
+                            }
+                            break;
+
+                        case 2:
+                            System.out.println("1. Piedra 🪨");
+                            System.out.println("2. Papel 🗞️");
+                            System.out.println("3. Tijera ✂️");
+                            int jugador = Integer.parseInt(sc.nextLine());
+                            int mascota = rand.nextInt(3) + 1;
+                            System.out.println("Tú: " + jugador + nombre + ": " + mascota);
+
+                            if (jugador == mascota) {
+                                resultado = 0;
+                            } else if ((jugador == 1 && mascota == 3) || (jugador == 2 && mascota == 1) || (jugador == 3 && mascota == 2)) {
+                                resultado = 1;
+                            } else {
+                                resultado = -1;
+                            }
+                            break;
+
+                        case 3:
+                            int secreto = rand.nextInt(10) + 1;
+                            int intentos = 3;
+                            resultado = -1;
+                            System.out.println("Adivina el número del 1 al 10. Tienes 3 intentos");
+
+                            while (intentos > 0) {
+                                int numero = Integer.parseInt(sc.nextLine());
+                                if (numero == secreto) {
+                                    resultado = 1;
+                                    break;
+                                } else if (numero < secreto) {
+                                    System.out.println("Más alto ⬆️");
+                                } else {
+                                    System.out.println("Más bajo ⬇️");
+                                }
+                                intentos--;
+                            }
+                            System.out.println("El número era: " + secreto);
+                            break;
+
+                        default:
+                            System.out.println("Opción no válida");
+                            jugado = false;
+                            break;
+                    }
+                    if (jugado) {
+                        if (resultado == 1) {
+                            felicidad += 2;
+                            if (felicidad > 10) {
+                                felicidad = 10;
+                            }
+                            dinero += 3;
+                            energia -= 2;
+                            if (energia < 0) {
+                                energia = 0;
+                            }
+                            System.out.println("🎉 ¡Has ganado! +2 felicidad, +3 monedas, -2 energía");
+                        } else if (resultado == -1) {
+                            felicidad -= 1;
+                            if (felicidad < 0) {
+                                felicidad = 0;
+                            }
+                            System.out.println("🥲 Has perdido... -1 felicidad");
+                        } else {
+                            System.out.println("🤝 empate, no pasa nada");
+                        }
+                    }
+                    break;
+
                 case 3:
                     energia += 4;
                     if (energia > 10) {
@@ -87,6 +181,31 @@ public class Main {
                         felicidad = 0;
                     }
                     System.out.println(nombre + " ha dormido muy bien. Energia: " + energia + " | Felicidad: " + felicidad);
+                    break;
+
+                case 4:
+                    boolean enTienda = true;
+                    while (enTienda) {
+                        System.out.println("\n🏪 TIENDA");
+                        System.out.println("Monedas: " + dinero + " | Comida: " + comida);
+                        System.out.println("1. Comida 🍗 (3 monedas)");
+                        System.out.println("2. Salir de la tienda");
+
+                        int opTienda = Integer.parseInt(sc.nextLine());
+                        if (opTienda == 1) {
+                            if (dinero>=3) {
+                                dinero -= 3;
+                                comida++;
+                                System.out.println("Has comprado 1 comida. Te quedan " + " monedas" + dinero);
+                            } else  {
+                                System.out.println("No tienes suficientes monedas");
+                            }
+                        } else if (opTienda == 2) {
+                            enTienda = false;
+                        } else {
+                            System.out.println("Opción no válida.");
+                        }
+                    }
                     break;
 
                 case 5:
@@ -104,7 +223,7 @@ public class Main {
                     break;
 
                 default:
-                    System.out.println("Opción aún en desarrollo o no válida");
+                    System.out.println("Opción no válida");
 
             }
         }
