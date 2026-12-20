@@ -227,13 +227,12 @@ public class Main {
 
                     default:
                         System.out.println("Opción no válida");
-
-                        if (energia == 0 || hambre == 0 || felicidad == 0) {
-                            muerto = true;
-                            jugando = false;
-                        }
                 }
-
+                if (energia == 0 || hambre == 0 || felicidad == 0) {
+                    muerto = true;
+                    jugando = false;
+                }
+            }
                 if (muerto) {
                     System.out.println("\n💀 " + nombre + " ha muerto...");
                 }
@@ -242,8 +241,6 @@ public class Main {
                 if (!respuesta.equalsIgnoreCase("s")) {
                     otraPartida = false;
                 }
-            }
-
             System.out.println("\n¡Hasta pronto!");
         }
     }
